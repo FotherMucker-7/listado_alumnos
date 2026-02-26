@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- El viewport es VITAL para que no se vea miniatura en el iPhone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Color de la barra de estado en móviles -->
+    <meta name="theme-color" content="#ffffff" id="theme-color-meta">
+
+    <title>Buscador de Alumnos</title>
+    <link rel="icon" type="image/png" href="assets/icon-192.png">
+
+    <!-- Google Fonts: Poppins (Solo cargamos los pesos que usamos para no penalizar el rendimiento) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- ========================================== -->
+    <!-- ETIQUETAS PWA (Añadir en el <head>)        -->
+    <!-- ========================================== -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Soporte para iOS (Apple) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Alumnos">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Librería de íconos ligeros (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <header class="app-header">
+        <div class="header-top">
+            <h1><i data-lucide="graduation-cap"></i> Directorio Escolar</h1>
+            <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema oscuro/claro">
+                <i data-lucide="moon"></i>
+            </button>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <!-- El input es type="search" para que en móviles aparezca el botón "Buscar" en el teclado -->
+                <input type="search" id="search-input" placeholder="Buscar por alumno, apoderado...">
+            </div>
+
+            <!-- Aquí inyectaremos los filtros de curso con JS -->
+            <div class="filters-container" id="course-filters">
+                <button class="chip active">Todos</button>
+                <button class="chip">Pre-Kinder</button>
+                <button class="chip">Kinder</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Contenedor Grid donde irán las tarjetas -->
+        <div id="results-grid" class="results-grid">
+
+        </div>
+    </main>
+
+    <!-- Contenedor para los Toasts (mensajitos flotantes) -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar los íconos de Lucide
+        lucide.createIcons();
+    </script>
+
+    <!-- OJO AQUÍ: type="module" es VITAL para que funcione el import -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
